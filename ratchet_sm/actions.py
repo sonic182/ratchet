@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -22,7 +22,7 @@ class ValidAction(Action):
 class RetryAction(Action):
     prompt_patch: str | None
     errors: tuple[str, ...]
-    reason: Literal["parse_error", "validation_error", "empty_output"]
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -38,10 +38,3 @@ class FailAction(Action):
     reason: str
 
 
-@dataclass(frozen=True)
-class ToolCallMissingAction(Action):
-    """Emitted when requires_tool_call=True and no actual tool call arrived."""
-
-    prompt_patch: str | None
-    errors: tuple[str, ...]
-    reason: Literal["pseudo_tool_call_in_text", "no_tool_call"]
